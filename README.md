@@ -314,6 +314,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [1922-count-good-numbers](https://github.com/sahaX01/LeetCode/tree/master/1922-count-good-numbers) |
 | [1927-sum-game](https://github.com/sahaX01/LeetCode/tree/master/1927-sum-game) |
 | [2029-stone-game-ix](https://github.com/sahaX01/LeetCode/tree/master/2029-stone-game-ix) |
+| [2169-count-operations-to-obtain-zero](https://github.com/sahaX01/LeetCode/tree/master/2169-count-operations-to-obtain-zero) |
 | [2409-count-days-spent-together](https://github.com/sahaX01/LeetCode/tree/master/2409-count-days-spent-together) |
 | [2485-find-the-pivot-integer](https://github.com/sahaX01/LeetCode/tree/master/2485-find-the-pivot-integer) |
 | [2579-count-total-number-of-colored-cells](https://github.com/sahaX01/LeetCode/tree/master/2579-count-total-number-of-colored-cells) |
@@ -740,6 +741,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | ------- |
 | [0412-fizz-buzz](https://github.com/sahaX01/LeetCode/tree/master/0412-fizz-buzz) |
 | [0735-asteroid-collision](https://github.com/sahaX01/LeetCode/tree/master/0735-asteroid-collision) |
+| [2169-count-operations-to-obtain-zero](https://github.com/sahaX01/LeetCode/tree/master/2169-count-operations-to-obtain-zero) |
 | [2243-calculate-digit-sum-of-a-string](https://github.com/sahaX01/LeetCode/tree/master/2243-calculate-digit-sum-of-a-string) |
 | [2460-apply-operations-to-an-array](https://github.com/sahaX01/LeetCode/tree/master/2460-apply-operations-to-an-array) |
 | [3069-distribute-elements-into-two-arrays-i](https://github.com/sahaX01/LeetCode/tree/master/3069-distribute-elements-into-two-arrays-i) |
