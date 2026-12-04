@@ -4,8 +4,7 @@ class Solution {
 
         for(int num : nums){
             pq.add(num);
-
-            if(pq.size()>k){
+            if(pq.size() > k){
                 pq.remove();
             }
         }
