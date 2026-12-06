@@ -60,3 +60,7 @@ class Solution {
         return max;
     }
 }
+//  Core intuition
+//  Use BFS (Level Order Traversal).
+//  Assign an index to every node as if the tree were a complete binary tree.
+//  The width of a level includes the gaps between its leftmost and rightmost nodes.
