@@ -47,3 +47,8 @@ class Solution {
         return countNodes(root.left) + countNodes(root.right) + 1;
     }
 }
+
+// 1. Calculate the leftmost and rightmost heights of the tree.
+// 2. If lh == rh, the tree is perfect, so nodes = (2^lh-1).
+// 3. Otherwise, recursively count nodes in left and right subtrees and add 1 for the root.
+// 4. Repeat until the entire tree is counted.
