@@ -99,6 +99,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [2104-sum-of-subarray-ranges](https://github.com/sahaX01/LeetCode/tree/master/2104-sum-of-subarray-ranges) |
 | [2114-maximum-number-of-words-found-in-sentences](https://github.com/sahaX01/LeetCode/tree/master/2114-maximum-number-of-words-found-in-sentences) |
 | [2213-longest-substring-of-one-repeating-character](https://github.com/sahaX01/LeetCode/tree/master/2213-longest-substring-of-one-repeating-character) |
+| [2256-minimum-average-difference](https://github.com/sahaX01/LeetCode/tree/master/2256-minimum-average-difference) |
 | [2341-maximum-number-of-pairs-in-array](https://github.com/sahaX01/LeetCode/tree/master/2341-maximum-number-of-pairs-in-array) |
 | [2406-divide-intervals-into-minimum-number-of-groups](https://github.com/sahaX01/LeetCode/tree/master/2406-divide-intervals-into-minimum-number-of-groups) |
 | [2460-apply-operations-to-an-array](https://github.com/sahaX01/LeetCode/tree/master/2460-apply-operations-to-an-array) |
@@ -210,6 +211,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [1621-number-of-sets-of-k-non-overlapping-line-segments](https://github.com/sahaX01/LeetCode/tree/master/1621-number-of-sets-of-k-non-overlapping-line-segments) |
 | [1658-minimum-operations-to-reduce-x-to-zero](https://github.com/sahaX01/LeetCode/tree/master/1658-minimum-operations-to-reduce-x-to-zero) |
 | [1872-stone-game-viii](https://github.com/sahaX01/LeetCode/tree/master/1872-stone-game-viii) |
+| [2256-minimum-average-difference](https://github.com/sahaX01/LeetCode/tree/master/2256-minimum-average-difference) |
 | [2406-divide-intervals-into-minimum-number-of-groups](https://github.com/sahaX01/LeetCode/tree/master/2406-divide-intervals-into-minimum-number-of-groups) |
 | [2485-find-the-pivot-integer](https://github.com/sahaX01/LeetCode/tree/master/2485-find-the-pivot-integer) |
 | [3364-minimum-positive-sum-subarray](https://github.com/sahaX01/LeetCode/tree/master/3364-minimum-positive-sum-subarray) |
