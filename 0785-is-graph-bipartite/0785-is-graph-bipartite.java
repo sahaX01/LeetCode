@@ -1,32 +1,40 @@
 class Solution {
     public boolean isBipartite(int[][] graph) {
-        int col[] = new int[graph.length];
+        int n = graph.length;
 
-        for(int i=0; i<col.length; i++){
-            col[i] = -1;
-        }
+        int col[] = new int[n];
+        Arrays.fill(col, -1); // -1 = unvisited, 0 and 1 = two colours
 
         Queue<Integer> q = new LinkedList<>();
-        for(int i=0; i<graph.length; i++){
-          if(col[i] == -1){
-            q.add(i);
-            col[i] = 0;
 
-            while(!q.isEmpty()){
-                int curr = q.remove();
+        // Check every disconnected component
+        for (int i = 0; i < n; i++) {
+            if (col[i] == -1) {
+                q.add(i);
+                col[i] = 0; // Starting node gets colour 0
 
-                for(int neighbour : graph[curr]){
-                    if(col[neighbour] == -1){
-                        int nextCol = col[curr] == 0 ? 1 : 0;
-                        col[neighbour] = nextCol;
-                        q.add(neighbour); 
-                    }else if(col[neighbour] == col[curr]){
-                        return false;
+                while (!q.isEmpty()) {
+                    int curr = q.remove();
+
+                    // Visit all neighbours
+                    for (int neighbour : graph[curr]) {
+
+                        if (col[neighbour] == -1) {
+                            // Assign opposite colour
+                            int nextCol = col[curr] == 0 ? 1 : 0;
+
+                            col[neighbour] = nextCol;
+                            q.add(neighbour);
+                        }
+                        // Adjacent nodes cannot have the same colour
+                        else if (col[neighbour] == col[curr]) {
+                            return false;
+                        }
                     }
                 }
             }
-          }
         }
-        return true;
+
+        return true; // All components successfully coloured
     }
 }
