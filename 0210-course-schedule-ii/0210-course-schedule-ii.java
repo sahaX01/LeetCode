@@ -1,66 +1,82 @@
 class Solution {
-    class Edge{
-        int src;
-        int dest;
-        Edge(int src, int dest){
-            this.src = src;
-            this.dest = dest;
-        }
-    }
-    ArrayList<Integer> a = new ArrayList<>();
-    public  void topsort(ArrayList<Edge> graph[]){
-        int indegree[] = new int[graph.length];
 
-        for(int i=0; i<graph.length; i++){
-            for(int j=0; j<graph[i].size(); j++){
-                Edge e = graph[i].get(j);
-                indegree[e.dest]++;
-            }
-        }
-        
-        Queue<Integer> q = new LinkedList<>();
-        for(int i=0; i<indegree.length; i++){
-            if(indegree[i] == 0){
-                q.add(i);
-            }
-        }
+    // Detect cycle using DFS and recursion stack
+    public boolean isCycle(int src, boolean[] vis, boolean[] stack, int[][] edges) {
+        vis[src] = true;       // Mark node visited
+        stack[src] = true;     // Add node to current DFS path
 
-        while(!q.isEmpty()){
-            int curr = q.remove();
-            a.add(curr);
+        for (int i = 0; i < edges.length; i++) {
+            int u = edges[i][1];
+            int v = edges[i][0];
 
-            for(int i=0; i<graph[curr].size(); i++){
-                Edge e = graph[curr].get(i);
-                indegree[e.dest]--;
-
-                if(indegree[e.dest] == 0){
-                    q.add(e.dest);
+            if (u == src) {    // Check outgoing neighbours
+                if (!vis[v]) {
+                    if (isCycle(v, vis, stack, edges)) {
+                        return true; // Cycle found in DFS
+                    }
+                } 
+                else if (stack[v]) {
+                    return true; // Back edge = cycle
                 }
             }
         }
+
+        stack[src] = false;    // Remove node while backtracking
+        return false;
     }
-    public int[] findOrder(int numCourses, int[][] prerequisites) {
-            int V = numCourses;
-            ArrayList<Edge> graph[] = new ArrayList[V];
-            for(int i=0; i<graph.length; i++){
-                graph[i] = new ArrayList<>();
-            }
-            for(int i=0; i<prerequisites.length; i++){
-                int src = prerequisites[i][1];
-                int dest = prerequisites[i][0];
 
-                graph[src].add(new Edge(src, dest));
-            }
-            topsort(graph);
-            
-            if(a.size() != V){
-                return new int[0];
-            }
-            int ans[] = new int[V];
-            for(int i=0; i<a.size(); i++){
-                ans[i] = a.get(i);
-            }
+    // Generate topological ordering using DFS
+    public void topoOrder(int src, boolean[] vis, Stack<Integer> st, int[][] edges, int n) {
+        vis[src] = true;       // Mark current node visited
 
-            return ans;
-    } 
+        for (int i = 0; i < edges.length; i++) {
+            int u = edges[i][1];
+            int v = edges[i][0];
+
+            if (u == src) {
+                if (!vis[v]) {
+                    topoOrder(v, vis, st, edges, n); // Visit neighbour
+                }
+            }
+        }
+
+        st.push(src);          // Push after visiting all neighbours
+    }
+
+    public int[] findOrder(int numCourses, int[][] edges) {
+        int n = numCourses;
+
+        boolean vis[] = new boolean[n];
+        boolean stack[] = new boolean[n];
+
+        // Step 1: Check cycle in every component
+        for (int i = 0; i < n; i++) {
+            if (!vis[i]) {
+                if (isCycle(i, vis, stack, edges)) {
+                    return new int[]{}; // Cycle exists
+                }
+            }
+        }
+
+        // Step 2: Reset visited array for topological sorting
+        vis = new boolean[n];
+        Stack<Integer> st = new Stack<>();
+
+        // Step 3: Visit every unvisited course
+        for (int i = 0; i < n; i++) {
+            if (!vis[i]) {
+                topoOrder(i, vis, st, edges, n);
+            }
+        }
+
+        // Step 4: Store reverse DFS finishing order
+        int ans[] = new int[n];
+        int i = 0;
+
+        while (!st.isEmpty()) {
+            ans[i++] = st.pop();
+        }
+
+        return ans;
+    }
 }
