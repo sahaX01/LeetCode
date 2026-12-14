@@ -1,55 +1,52 @@
 class Solution {
-    class Edge{
-        int src;
-        int dest;
-        Edge(int src, int dest){
-            this.src = src;
-            this.dest = dest;
-        }
-    }
-    public boolean isCycle(ArrayList<Edge> graph[]){
-        boolean vis[] = new boolean[graph.length];
-        boolean stack[] = new boolean[graph.length];
-        for(int i=0; i<graph.length; i++){
-            if(!vis[i]){
-                if(isCycleUtil(graph, vis, stack, i)){
-                    return true;
+
+    // Checks whether a cycle exists starting from src
+    public boolean isCycle(int src, boolean vis[], boolean stack[], int[][] edges) {
+
+        vis[src] = true;       // Mark node as visited
+        stack[src] = true;     // Add node to current DFS path
+
+        for (int i = 0; i < edges.length; i++) {
+
+            int u = edges[i][1];  // Prerequisite node
+            int v = edges[i][0];  // Dependent course
+
+            if (u == src) {      // Check outgoing edges from src
+
+                if (!vis[v]) {   // If adjacent node is unvisited
+
+                    if (isCycle(v, vis, stack, edges)) {
+                        return true; // Cycle found in recursive call
+                    }
+
+                } else if (stack[v]) {
+                    return true; // Visited node in current path = cycle
                 }
             }
         }
-        return false;
+
+        stack[src] = false;  // Backtrack: remove node from current path
+
+        return false;        // No cycle found from this node
     }
-    public static boolean isCycleUtil(ArrayList<Edge> graph[], boolean vis[], boolean stack[], int curr){
-        vis[curr] = true;
-        stack[curr] = true;
 
-        for(int i=0; i<graph[curr].size(); i++){
-            Edge e = graph[curr].get(i);
+    public boolean canFinish(int numCourses, int[][] edges) {
 
-            if(!vis[e.dest]){
-                if(isCycleUtil(graph, vis, stack, e.dest)){
-                    return true;
-                }   
-            }else if(stack[e.dest]){
-                return true;
+        int n = numCourses;
+
+        boolean vis[] = new boolean[n];    // Tracks visited nodes
+        boolean stack[] = new boolean[n];  // Tracks current DFS path
+        // Because a graph can have multiple disconnected components, and we must check every component for cycles.
+        for (int i = 0; i < n; i++) {      // Check every course
+
+            if (!vis[i]) {                 // Skip already visited nodes
+
+                if (isCycle(i, vis, stack, edges)) {
+                    return false;         // Cycle means courses cannot finish
+                }
             }
         }
-            stack[curr] = false;
-            return false;
 
-    }
-    public boolean canFinish(int numCourses, int[][] prerequisites) {
-        ArrayList<Edge> graph[] = new ArrayList[numCourses];
-        for(int i=0; i<graph.length; i++){
-            graph[i] = new ArrayList<>();
-        }
-        for(int i=0; i<prerequisites.length; i++){
-            int src = prerequisites[i][1];
-            int dest = prerequisites[i][0];
-
-            graph[src].add(new Edge(src, dest));
-        }
-
-        return !isCycle(graph);
+        return true; // No cycle, all courses can be completed
     }
 }
