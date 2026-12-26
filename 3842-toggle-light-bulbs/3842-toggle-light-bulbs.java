@@ -1,18 +1,16 @@
 class Solution {
     public List<Integer> toggleLightBulbs(List<Integer> bulbs) {
-        
-        TreeMap<Integer, Boolean> map = new TreeMap<>();
-        
-        for(int i=0; i<bulbs.size(); i++){
-            int key = bulbs.get(i);
-            map.put(key, !(map.getOrDefault(key, false)));
+        boolean arr[] = new boolean[101];
+
+        for(int x : bulbs){
+            arr[x] = !arr[x];
         }
-        
+
         List<Integer> ans = new ArrayList<>();
 
-        for(int key : map.keySet()){
-            if(map.get(key)){
-                ans.add(key);
+        for(int i=1; i<=100; i++){
+            if(arr[i]){
+                ans.add(i);
             }
         }
 
